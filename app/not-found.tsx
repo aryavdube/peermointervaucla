@@ -14,8 +14,8 @@ export default function NotFound() {
         <Link className="button button-primary" href="/projects">
           Go to projects
         </Link>
-        <Link className="button" href="/demo">
-          Presentation links
+        <Link className="button" href="/login">
+          Sign-in page
         </Link>
       </p>
     </main>

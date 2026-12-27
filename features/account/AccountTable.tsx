@@ -2,20 +2,15 @@ import { findAccess } from "@/lib/access";
 import { roleLabels } from "@/lib/labels";
 import { primaryProject } from "@/lib/paths";
 import { listStaff } from "@/lib/projects";
-import type { Role } from "@/lib/types";
+import { signInAccounts } from "@/data/demo";
 import { SubmitButton } from "@/components/ActionForm";
+import { roleSummaries } from "./roles";
 import { signInAs } from "./actions";
 import styles from "./Account.module.css";
 
-const roleSummaries: Record<Role, string> = {
-  coach: "Runs sessions with the manual and keeps their own session log.",
-  editor: "Edits and publishes manual content and handouts.",
-  investigator: "Reads the manuals and reviews coaching activity.",
-  admin: "Manages projects, members, content and reports.",
-};
-
 /** Each row signs in as one fictional account. */
 export function AccountTable({ next }: { next: string }) {
+  const people = listStaff().filter(({ id }) => signInAccounts.includes(id));
   return (
     <table className={`table table-stack ${styles.table}`}>
       <thead>
@@ -28,7 +23,7 @@ export function AccountTable({ next }: { next: string }) {
         </tr>
       </thead>
       <tbody>
-        {listStaff().map((person) => {
+        {people.map((person) => {
           const role = findAccess(person, primaryProject)?.role;
           return (
             <tr key={person.id}>

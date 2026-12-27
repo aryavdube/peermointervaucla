@@ -2,7 +2,7 @@
 
 About ten minutes. Run `npm run reset` first so the dates and counts match, then `npm start`.
 
-Open <http://localhost:3000/demo> in a second tab. Each button there signs in as the right account and opens the screen.
+Open <http://localhost:3000/login>. Its four buttons sign in as a coach, an investigator, a content editor or the site administrator. Change role later from the account menu.
 
 ## 1. Project dashboard
 

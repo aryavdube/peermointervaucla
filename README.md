@@ -71,12 +71,11 @@ Harbor Pilot is a second, made-up project with one placeholder module. It exists
 
 ## Direct links
 
-Every link works on its own and after a refresh. A signed-out visitor signs in first and then returns to the same address. An account without permission gets a 403 page. The same list, with buttons that sign in as the right account, is at [/demo](http://localhost:3000/demo).
+Every link works on its own and after a refresh. A signed-out visitor signs in first and then returns to the same address. An account without permission gets a 403 page.
 
 | Screen                   | Link                                                                                                                        | Who can open it               |
 | ------------------------ | --------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
 | Sign in                  | [/login](http://localhost:3000/login)                                                                                       | Everyone                      |
-| Presentation links       | [/demo](http://localhost:3000/demo)                                                                                         | Everyone                      |
 | Projects                 | [/projects](http://localhost:3000/projects)                                                                                 | Any account                   |
 | Project home             | [/projects/mobile-monitoring](http://localhost:3000/projects/mobile-monitoring)                                             | Any member                    |
 | Manual library           | […/manuals](http://localhost:3000/projects/mobile-monitoring/manuals)                                                       | Any member                    |

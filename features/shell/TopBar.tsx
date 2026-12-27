@@ -7,6 +7,7 @@ import { listModules } from "@/lib/modules";
 import { primaryProject } from "@/lib/paths";
 import { listProjects, listStaff } from "@/lib/projects";
 import type { User } from "@/lib/types";
+import { signInAccounts } from "@/data/demo";
 import { AccountMenu } from "./AccountMenu";
 import { ModuleSearch } from "./ModuleSearch";
 import { NavLinks } from "./NavLinks";
@@ -36,7 +37,9 @@ function accountOptions(projectSlug: string) {
 type Props = { user: User; access?: ProjectAccess };
 
 export function TopBar({ user, access }: Props) {
-  const accounts = accountOptions(access?.project.slug ?? primaryProject);
+  const accounts = accountOptions(
+    access?.project.slug ?? primaryProject,
+  ).filter(({ id }) => signInAccounts.includes(id) || id === user.id);
   const searchEntries = access
     ? listModules(access).map((item) => ({
         href: modulePath(access.project.slug, item.domain.slug, item.number),

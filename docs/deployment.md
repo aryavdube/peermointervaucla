@@ -48,12 +48,12 @@ Also confirm, whichever host is chosen:
 
 ### What to replace in the code
 
-| Part       | Now                          | Where                                                                              | Change                                                                                                                              |
-| ---------- | ---------------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Sign-in    | Demo account picker          | `signIn()` and `findUser()` in `lib/access.ts`, `startLogin()` in `lib/request.ts` | Use the approved identity provider and map each person to a row in `users`. Roles and project checks stay as they are.              |
-| Database   | SQLite                       | `lib/db.ts` and the queries in `lib/`                                              | Use a managed database with migrations. Queries are plain SQL. They are synchronous today and need `await` with a network database. |
-| Files      | Stored in the database       | `readMedia()` and `addMedia()` in `lib/media.ts`                                   | Use approved private storage and add virus scanning.                                                                                |
-| Demo pages | `/demo` and the account menu | `app/demo`, `features/shell/AccountMenu.tsx`                                       | Remove.                                                                                                                             |
+| Part          | Now                                        | Where                                                                              | Change                                                                                                                              |
+| ------------- | ------------------------------------------ | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Sign-in       | Demo account picker                        | `signIn()` and `findUser()` in `lib/access.ts`, `startLogin()` in `lib/request.ts` | Use the approved identity provider and map each person to a row in `users`. Roles and project checks stay as they are.              |
+| Database      | SQLite                                     | `lib/db.ts` and the queries in `lib/`                                              | Use a managed database with migrations. Queries are plain SQL. They are synchronous today and need `await` with a network database. |
+| Files         | Stored in the database                     | `readMedia()` and `addMedia()` in `lib/media.ts`                                   | Use approved private storage and add virus scanning.                                                                                |
+| Demo accounts | The four role buttons and the account menu | `features/account/RoleButtons.tsx`, `features/shell/AccountMenu.tsx`, `app/demo`   | Remove.                                                                                                                             |
 
 The intake proposes Supabase and Vercel. The code depends on neither, so an approved service can take their place.
 

@@ -11,6 +11,9 @@ export const staff = [
   { id: 5, name: "Taylor Chen", isAdmin: true },
 ];
 
+/** The people offered on the sign-in page, one for each role. */
+export const signInAccounts = [1, 3, 4, 5];
+
 const [jordan, morgan, avery, casey] = staff.map((person) => person.id);
 
 type SeedProject = {

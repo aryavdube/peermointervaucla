@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Menu } from "@/components/Menu";
 import { signOutAction, switchAccount } from "../account/actions";
@@ -45,9 +44,6 @@ export function AccountMenu({ current, accounts }: Props) {
         </ul>
       </form>
       <ul className={styles.menuList}>
-        <li>
-          <Link href="/demo">Presentation links</Link>
-        </li>
         <li>
           <button type="button" onClick={() => signOutAction()}>
             Sign out

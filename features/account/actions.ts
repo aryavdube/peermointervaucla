@@ -6,12 +6,18 @@ import { demoEnabled } from "@/lib/access";
 import { bestPathFor, safeNextPath } from "@/lib/paths";
 import { listStaff } from "@/lib/projects";
 
+/** Goes to the requested page, or to the project home if the role cannot open it. */
+async function openAs(userId: number, next: string): Promise<never> {
+  await startLogin(userId);
+  const user = listStaff().find((person) => person.id === userId)!;
+  redirect(bestPathFor(user, next));
+}
+
 /** Demo only. Signs in as the chosen fictional account and opens the requested page. */
 export async function signInAs(data: FormData) {
   return saving(async () => {
     if (!demoEnabled()) redirect("/login");
-    await startLogin(Number(data.get("userId")));
-    redirect(safeNextPath(data.get("next")));
+    await openAs(Number(data.get("userId")), safeNextPath(data.get("next")));
   });
 }
 
@@ -19,11 +25,7 @@ export async function signInAs(data: FormData) {
 export async function switchAccount(data: FormData) {
   return saving(async () => {
     if (!demoEnabled()) redirect("/login");
-    const userId = Number(data.get("userId"));
-    const next = safeNextPath(data.get("next"));
-    await startLogin(userId);
-    const user = listStaff().find((person) => person.id === userId)!;
-    redirect(bestPathFor(user, next));
+    await openAs(Number(data.get("userId")), safeNextPath(data.get("next")));
   });
 }
 
