@@ -1,0 +1,81 @@
+.chart {
+  background: #fff;
+  border: 1px solid var(--paper-line);
+  padding: 16px 18px 14px;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
+}
+
+.head strong {
+  color: var(--ink);
+}
+
+.fictional {
+  font-size: var(--small);
+  font-weight: 600;
+  color: var(--amber-text);
+}
+
+.plot {
+  position: relative;
+}
+
+.plot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 8px;
+  overflow: visible;
+}
+
+.plot text {
+  font-size: 13px;
+  fill: var(--muted);
+}
+
+.plot .valueLabel {
+  fill: var(--ink);
+  font-weight: 600;
+}
+
+.tooltip {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: #fff;
+  font-size: var(--small);
+  padding: 5px 9px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.summary {
+  font-size: 0.9375rem;
+  margin-top: 10px;
+}
+
+.chart details {
+  margin-top: 8px;
+  font-size: var(--small);
+}
+
+.chart table {
+  margin-top: 8px;
+}
+
+.chart td,
+.chart th {
+  padding: 4px 0;
+}
+
+@media (max-width: 720px) {
+  .plot text {
+    font-size: 19px;
+  }
+}

@@ -1,0 +1,305 @@
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--ink);
+  background: #fff;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.options button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.options button + button {
+  border-left: 1px solid var(--line);
+}
+
+.options button:hover {
+  background: var(--mist);
+}
+
+.options button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.area {
+  margin-top: 18px;
+}
+
+.area > h3 {
+  font-size: 1.1875rem;
+}
+
+.intro {
+  margin: 4px 0 16px;
+}
+
+/* 3-2-1. The size of each numeral follows the count. */
+.senses {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sense {
+  background: var(--mint);
+  padding: 16px 18px 20px;
+  border-top: 4px solid transparent;
+}
+
+.sense[data-current="true"] {
+  border-color: var(--teal);
+}
+
+.sense[data-finished="true"] {
+  border-color: var(--ink);
+}
+
+.senseHead {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.numeral {
+  font-size: 4.5rem;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+.senseName {
+  font-family: var(--spoken);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.example {
+  color: var(--muted);
+  margin: 4px 0 14px;
+}
+
+.taps {
+  display: flex;
+  gap: 8px;
+}
+
+.taps button {
+  flex: 1 1 0;
+  max-width: 64px;
+  height: 44px;
+  border: 1.5px solid var(--teal);
+  background: #fff;
+  color: transparent;
+  display: grid;
+  place-items: center;
+}
+
+.taps button:hover {
+  background: #d3e7e4;
+}
+
+.taps button[aria-pressed="true"] {
+  background: var(--teal);
+  color: #fff;
+}
+
+.pause {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  min-height: 56px;
+  margin-top: 14px;
+}
+
+.pause p {
+  font-family: var(--spoken);
+  font-size: 1.125rem;
+  color: var(--ink);
+}
+
+/* Guided steps */
+.area .steps {
+  padding-left: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  padding: 10px 14px;
+  border-left: 4px solid var(--paper-line);
+  color: var(--muted);
+}
+
+.steps li::before {
+  content: counter(step);
+  font-weight: 700;
+}
+
+.steps li[aria-current] {
+  background: var(--mint);
+  border-color: var(--teal);
+  color: var(--ink);
+  font-family: var(--spoken);
+  font-size: 1.3125rem;
+  line-height: 1.45;
+  padding-block: 16px;
+}
+
+.stepControls {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* Sorting */
+.sort {
+  background: #fff;
+}
+
+.sort th {
+  text-align: center;
+  vertical-align: bottom;
+  font-size: var(--small);
+  line-height: 1.25;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--ink);
+  width: 21%;
+}
+
+.sort th:first-child {
+  text-align: left;
+  width: auto;
+}
+
+.sort td {
+  border-bottom: 1px solid var(--paper-line);
+  text-align: center;
+  padding: 0;
+}
+
+.sort td:first-child {
+  text-align: left;
+  font-family: var(--spoken);
+  font-size: 1.0625rem;
+  color: var(--ink);
+  padding: 10px 12px;
+}
+
+.sort th:first-child {
+  padding-left: 12px;
+}
+
+.sort label {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  cursor: pointer;
+}
+
+.sort label:hover {
+  background: var(--mint);
+}
+
+.sort input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--teal);
+}
+
+.add {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  max-width: 460px;
+}
+
+/* Worksheet */
+.worksheet {
+  display: grid;
+  gap: 14px;
+}
+
+.worksheet label span {
+  display: block;
+  font-family: var(--spoken);
+  font-size: 1.125rem;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+
+.alternative {
+  font-size: 1.0625rem;
+  background: var(--mint);
+  padding: 16px 18px;
+  max-width: 62ch;
+}
+
+@media (max-width: 640px) {
+  .senses {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .sense {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 10px 14px 12px;
+  }
+
+  .numeral {
+    font-size: 3rem;
+  }
+
+  .example {
+    grid-column: 1;
+    margin: 0;
+  }
+
+  .taps {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .taps button {
+    width: 42px;
+    flex: none;
+  }
+
+  .options {
+    width: 100%;
+  }
+
+  .options button {
+    flex: 1 1 auto;
+    padding: 8px 10px;
+  }
+
+  .sort th {
+    width: 23%;
+  }
+}
+
+@media print {
+  .options,
+  .stepControls,
+  .add,
+  .pause {
+    display: none;
+  }
+}

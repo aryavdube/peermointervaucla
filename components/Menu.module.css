@@ -1,0 +1,44 @@
+.menu {
+  position: relative;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 600;
+  text-align: left;
+}
+
+.trigger:hover,
+.trigger[aria-expanded="true"] {
+  background: rgb(255 255 255 / 12%);
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  z-index: 40;
+  width: max-content;
+  min-width: 240px;
+  max-width: min(360px, calc(100vw - 24px));
+  max-height: calc(100dvh - 80px);
+  overflow: auto;
+  background: #fff;
+  color: var(--text);
+  border: 1px solid var(--ink);
+  box-shadow: 0 14px 34px rgb(15 38 54 / 22%);
+}
+
+.left {
+  left: 0;
+}
+
+.right {
+  right: 0;
+}

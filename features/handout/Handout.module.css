@@ -1,0 +1,291 @@
+.desk {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px var(--gutter) 40px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  margin-bottom: 16px;
+}
+
+.toolbar p {
+  flex: 1 1 280px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.sheet {
+  background: #fff;
+  border: 1px solid var(--paper-line);
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+.sheet + .sheet {
+  margin-top: 24px;
+}
+
+.band {
+  background: var(--ink);
+  color: #fff;
+  padding: 26px 44px 24px;
+}
+
+.band h2 {
+  color: #fff;
+  font-size: 1.875rem;
+}
+
+.band p {
+  color: #d3e0e5;
+  font-size: 1rem;
+  margin-top: 4px;
+}
+
+.body {
+  padding: 30px 44px 36px;
+}
+
+.body > section + section {
+  margin-top: 30px;
+}
+
+.body h3 {
+  font-size: 1.4375rem;
+  margin-bottom: 8px;
+}
+
+.label {
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+.panel {
+  background: var(--mint);
+  border-radius: 8px;
+  padding: 18px 22px 20px;
+  margin-bottom: 30px;
+}
+
+.panel h3 {
+  font-size: 1.125rem;
+  color: var(--teal-dark);
+  margin-bottom: 4px;
+}
+
+.tip {
+  background: var(--mist);
+  border-radius: 8px;
+  padding: 14px 20px;
+  margin-top: 14px;
+}
+
+.steps {
+  padding-left: 28px;
+  margin-top: 6px;
+}
+
+.steps li {
+  padding: 3px 0 3px 4px;
+}
+
+.steps li::marker {
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.blanks {
+  list-style: none;
+}
+
+.blanks li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 16px;
+  align-items: end;
+  padding: 8px 0;
+}
+
+.blanks li::after {
+  content: "";
+  border-bottom: 1.5px solid #b5c6ca;
+}
+
+.senses {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 10px 0 14px;
+}
+
+.senses div {
+  background: var(--mint);
+  border-radius: 8px;
+  padding: 14px 18px 16px;
+}
+
+.senses b {
+  font-size: 3rem;
+  line-height: 1.1;
+  color: var(--teal);
+  margin-right: 12px;
+}
+
+.senses strong {
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+
+.senses span {
+  display: block;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 2px 20px;
+}
+
+.choices label {
+  display: flex;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.choices input {
+  width: 22px;
+  height: 22px;
+  margin: 3px 0 0;
+  flex: none;
+  accent-color: var(--teal);
+}
+
+/* Writing lines are borders, because browsers print background lines unevenly. */
+.question {
+  position: relative;
+  display: block;
+  margin-top: 24px;
+}
+
+.question > span {
+  display: block;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.question textarea {
+  display: block;
+  width: 100%;
+  height: 76px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 1.5px solid #b5c6ca;
+  border-radius: 0;
+  resize: none;
+  overflow: hidden;
+  line-height: 37px;
+  background: none;
+}
+
+.question::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 38px;
+  border-bottom: 1.5px solid #b5c6ca;
+  pointer-events: none;
+}
+
+.oneLine textarea {
+  height: 38px;
+}
+
+.oneLine::after {
+  display: none;
+}
+
+.reminder {
+  margin: 30px 0 0;
+}
+
+.picture {
+  display: block;
+  max-width: 100%;
+  max-height: 420px;
+  margin-top: 24px;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 20px;
+  margin: 0 44px;
+  padding: 12px 0 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--small);
+}
+
+@media (max-width: 640px) {
+  .band,
+  .body {
+    padding: 20px;
+  }
+
+  .foot {
+    margin: 0 20px;
+  }
+
+  .band h2 {
+    font-size: 1.5rem;
+  }
+
+  .senses {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .senses div {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    align-items: center;
+    padding: 8px 16px;
+  }
+
+  .senses b {
+    grid-row: span 2;
+  }
+
+  .blanks li {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+}
+
+@media print {
+  .desk {
+    padding: 0;
+    max-width: none;
+  }
+
+  .sheet {
+    page: handout;
+    border: 0;
+    margin: 0 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .sheet + .sheet {
+    break-before: page;
+  }
+}

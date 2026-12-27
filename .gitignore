@@ -1,0 +1,17 @@
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+*.log
+
+# Settings and demo data stay on each machine
+.env*
+!.env.example
+*.sqlite
+*.sqlite-*
+
+# Study documents are never committed
+/private
+*.docx
+*.zip
+dist/

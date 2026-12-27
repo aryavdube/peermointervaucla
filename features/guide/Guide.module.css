@@ -1,0 +1,555 @@
+/* The session is laid out like a script. The margin names who the words are
+   for, the serif marks words to say aloud, and everything else is staff text. */
+.paper {
+  background: var(--paper);
+  min-height: 100dvh;
+  padding-bottom: 96px;
+}
+
+/* Session bar */
+.bar {
+  background: var(--ink);
+  color: #fff;
+}
+
+.barInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  max-width: calc(var(--page) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 10px var(--gutter);
+}
+
+.exit {
+  color: #fff;
+  font-weight: 600;
+  text-decoration-color: rgb(255 255 255 / 45%);
+}
+
+.barTitle {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.barTitle h1 {
+  color: #fff;
+  font-size: 1.1875rem;
+  letter-spacing: 0;
+}
+
+.barTitle p {
+  color: #c3d3da;
+  font-size: var(--small);
+}
+
+.saveState {
+  font-size: var(--small);
+  text-align: right;
+  line-height: 1.35;
+}
+
+.saveState strong {
+  display: block;
+  font-size: 1rem;
+}
+
+.saveState .failed {
+  color: #ffcf87;
+  font-weight: 600;
+}
+
+.saveState button {
+  color: #fff;
+}
+
+.view {
+  display: flex;
+  border: 1px solid rgb(255 255 255 / 45%);
+  border-radius: 3px;
+}
+
+.view button {
+  min-height: 38px;
+  padding: 6px 14px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.view button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--ink);
+}
+
+/* Step navigator. Finished steps are underlined in teal, the current one in ink. */
+.steps {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--paper);
+  border-bottom: 1px solid var(--paper-line);
+}
+
+.steps ol {
+  display: grid;
+  grid-template-columns: 0.8fr repeat(6, 1fr);
+  gap: 4px;
+  list-style: none;
+  max-width: calc(var(--page) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.steps button {
+  display: flex;
+  gap: 7px;
+  width: 100%;
+  height: 100%;
+  padding: 12px 6px 11px 0;
+  border: 0;
+  border-bottom: 5px solid var(--paper-line);
+  background: none;
+  color: var(--muted);
+  text-align: left;
+  font-size: var(--small);
+  line-height: 1.25;
+}
+
+.steps button:hover {
+  color: var(--ink);
+  border-color: #b9c9c4;
+}
+
+.steps .done {
+  border-color: var(--teal);
+  color: var(--text);
+}
+
+.steps button[aria-current] {
+  border-color: var(--ink);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.stepSelect {
+  display: none;
+}
+
+/* Reading area */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 820px) minmax(220px, 280px);
+  justify-content: space-between;
+  gap: 48px;
+  max-width: calc(var(--page) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 34px var(--gutter) 40px;
+  align-items: start;
+}
+
+.stageHead {
+  margin-left: 124px;
+  padding-bottom: 20px;
+}
+
+.stageHead h2 {
+  font-size: 1.75rem;
+}
+
+.stageHead p {
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.stageHead:focus {
+  outline: none;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  gap: 24px;
+  padding: 18px 0 20px;
+  border-top: 1px solid var(--paper-line);
+}
+
+.speaker {
+  font-size: var(--small);
+  font-weight: 700;
+  color: var(--muted);
+  padding-top: 3px;
+  text-align: right;
+}
+
+.sayLine .speaker {
+  color: var(--teal-dark);
+  padding-top: 8px;
+}
+
+.say {
+  font-family: var(--spoken);
+  color: var(--ink);
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+
+.say:first-child {
+  font-size: 1.5rem;
+  line-height: 1.42;
+}
+
+.say + .say {
+  margin-top: 12px;
+}
+
+.coachText p + p,
+.coachText ul,
+.coachText ol {
+  margin-top: 10px;
+}
+
+.coachText ul,
+.coachText ol {
+  padding-left: 20px;
+}
+
+.coachText li + li {
+  margin-top: 6px;
+}
+
+.points {
+  display: grid;
+  gap: 16px;
+}
+
+.points dt {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.points dd {
+  margin-top: 2px;
+}
+
+/* Supporting material beside the script */
+.aside {
+  position: sticky;
+  top: 84px;
+  font-size: 0.9375rem;
+  max-height: calc(100dvh - 170px);
+  overflow: auto;
+}
+
+.aside details {
+  border-top: 1px solid var(--paper-line);
+}
+
+.aside details:first-of-type {
+  border-top: 2px solid var(--ink);
+}
+
+.aside details:last-of-type {
+  border-bottom: 1px solid var(--paper-line);
+}
+
+.aside summary {
+  padding: 11px 0;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.aside details > div {
+  padding: 0 0 16px;
+}
+
+.aside ul {
+  padding-left: 18px;
+}
+
+.aside li + li,
+.aside p + p {
+  margin-top: 8px;
+}
+
+.aside video {
+  display: block;
+  width: 100%;
+  margin-bottom: 8px;
+  background: var(--ink-deep);
+}
+
+/* Previous and next stay in reach during a call */
+.footer {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 20;
+  background: #fff;
+  border-top: 2px solid var(--ink);
+}
+
+.footerInner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  max-width: calc(var(--page) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 10px var(--gutter);
+}
+
+.footerInner > :last-child {
+  justify-self: end;
+}
+
+.footerInner > :first-child {
+  justify-self: start;
+}
+
+/* Preparation page */
+.prepare {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+  gap: 48px;
+  max-width: calc(var(--page) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 34px var(--gutter) 40px;
+  align-items: start;
+}
+
+.purpose {
+  font-size: 1.375rem;
+  line-height: 1.45;
+  color: var(--ink);
+  max-width: 34em;
+  margin-bottom: 30px;
+}
+
+.prepareText h2 {
+  margin-bottom: 8px;
+}
+
+.prepareText section {
+  border-top: 1px solid var(--paper-line);
+  padding: 18px 0 20px;
+}
+
+.objectives {
+  padding-left: 22px;
+}
+
+.objectives li {
+  padding: 3px 0;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid var(--paper-line);
+  border-top: 3px solid var(--ink);
+  padding: 18px 20px 22px;
+}
+
+.panel h2 {
+  margin-bottom: 4px;
+}
+
+.openDrafts {
+  list-style: none;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.openDrafts li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0;
+}
+
+.moduleNav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: 28px;
+}
+
+/* Summary and record */
+.summary {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+}
+
+.summary dt,
+.summary dd {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--paper-line);
+}
+
+.summary dt {
+  color: var(--muted);
+}
+
+.recordBox {
+  background: #fff;
+  border: 1px solid var(--paper-line);
+  border-top: 3px solid var(--ink);
+  padding: 18px 20px 20px;
+}
+
+.scale {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.scale label {
+  position: relative;
+}
+
+.scale input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+
+.scale span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 42px;
+  border: 1px solid var(--control);
+  background: #fff;
+}
+
+.scale input:hover + span {
+  border-color: var(--ink);
+}
+
+.scale input:checked + span {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+  font-weight: 700;
+}
+
+.scale input:focus-visible + span {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+@media (max-width: 1080px) {
+  .layout,
+  .prepare {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .aside {
+    position: static;
+    max-height: none;
+  }
+
+  .stageHead {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 860px) {
+  .steps ol {
+    display: none;
+  }
+
+  .stepSelect {
+    display: grid;
+    gap: 6px;
+    padding: 8px var(--gutter) 10px;
+  }
+
+  .stepSelect progress {
+    width: 100%;
+    height: 6px;
+    accent-color: var(--teal);
+  }
+
+  .line {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .speaker,
+  .sayLine .speaker {
+    text-align: left;
+    padding: 0;
+  }
+
+  .say:first-child {
+    font-size: 1.3125rem;
+  }
+
+  .say {
+    font-size: 1.125rem;
+  }
+
+  .saveState {
+    text-align: left;
+    flex: 1 1 140px;
+  }
+
+  .stageHead h2 {
+    font-size: 1.5rem;
+  }
+
+  .layout,
+  .prepare {
+    padding-top: 22px;
+  }
+
+  .footerInner {
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+  }
+
+  .footerPosition {
+    display: none;
+  }
+
+  .footerInner > :last-child {
+    justify-self: stretch;
+  }
+
+  .nextLong {
+    display: none;
+  }
+}
+
+@media print {
+  .paper {
+    background: #fff;
+    padding: 0;
+  }
+
+  .layout {
+    display: block;
+    padding: 0;
+  }
+
+  .aside {
+    max-height: none;
+    position: static;
+  }
+
+  .stageHead,
+  .line {
+    break-inside: avoid;
+  }
+}

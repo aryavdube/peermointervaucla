@@ -1,0 +1,196 @@
+.contents {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 40px 36px;
+}
+
+/* Both rows are shared, so the three lists start at the same height. */
+.contents > section {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+  row-gap: 0;
+}
+
+.manualHead {
+  border-top: 2px solid var(--ink);
+  padding: 12px 0 14px;
+}
+
+.manualHead p {
+  color: var(--muted);
+  font-size: var(--small);
+  margin-top: 4px;
+}
+
+.index {
+  list-style: none;
+}
+
+.index a {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  padding: 7px 0;
+  border-top: 1px solid var(--line-soft);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.index a:hover {
+  background: var(--mist);
+}
+
+.index a:hover b {
+  text-decoration: underline;
+}
+
+.index b {
+  font-weight: 400;
+}
+
+.index span {
+  color: var(--muted);
+}
+
+.index .milestone {
+  background: var(--mint);
+  box-shadow:
+    -8px 0 0 var(--mint),
+    8px 0 0 var(--mint);
+}
+
+.index .milestone b {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Domain page */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 24px;
+}
+
+.tabs a {
+  padding: 8px 0 9px;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+}
+
+.tabs a:hover {
+  color: var(--ink);
+}
+
+.tabs [aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+  border-color: var(--teal);
+}
+
+.sequence {
+  display: grid;
+  grid-template-columns: repeat(19, minmax(0, 1fr));
+  margin-bottom: 28px;
+  border-left: 1px solid var(--line);
+}
+
+.sequence a {
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-left: 0;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.9375rem;
+}
+
+.sequence a:hover {
+  background: var(--teal);
+  color: #fff;
+}
+
+.sequence .milestone {
+  background: var(--mint);
+  font-weight: 700;
+}
+
+.modules {
+  list-style: none;
+}
+
+.modules > li {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 130px;
+  gap: 4px 20px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+
+.modules > li:first-child {
+  border-top: 2px solid var(--ink);
+}
+
+.modules .milestone {
+  background: var(--mint);
+  box-shadow:
+    -16px 0 0 var(--mint),
+    16px 0 0 var(--mint);
+  border-color: var(--teal);
+}
+
+.number {
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--teal);
+}
+
+.modules h2 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.modules h2 a:hover {
+  text-decoration: underline;
+}
+
+.modules p {
+  max-width: 78ch;
+  margin-top: 4px;
+}
+
+.state {
+  font-size: var(--small);
+}
+
+.kind {
+  font-size: var(--small);
+  font-weight: 600;
+  color: var(--teal-dark);
+}
+
+@media (max-width: 720px) {
+  .sequence {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+
+  .modules > li {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 4px 10px;
+  }
+
+  .number {
+    font-size: 1.25rem;
+  }
+
+  .state {
+    grid-column: 2;
+  }
+}

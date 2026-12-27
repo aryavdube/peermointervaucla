@@ -1,0 +1,86 @@
+.table td {
+  vertical-align: middle;
+}
+
+.role {
+  display: block;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* One sheet with a navy band, like the first page of the coach guide. */
+.band {
+  background: var(--ink);
+  color: #dfe9ec;
+}
+
+.band > div {
+  max-width: calc(var(--page) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 40px var(--gutter) 36px;
+}
+
+.band h1 {
+  color: #fff;
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+}
+
+.band p {
+  margin-top: 8px;
+  max-width: 62ch;
+}
+
+.sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 380px);
+  gap: 40px 72px;
+  align-items: start;
+}
+
+.sheet > * {
+  margin-top: 0 !important;
+}
+
+.manuals {
+  list-style: none;
+  margin-top: 6px;
+}
+
+.manuals li {
+  padding: 14px 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.manuals strong {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.ticks {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 22px;
+}
+
+.ticks i {
+  flex: 1;
+  height: 14px;
+  background: var(--teal);
+}
+
+.ticks .tall {
+  height: 22px;
+  background: var(--amber);
+}
+
+@media (max-width: 960px) {
+  .sheet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .band > div {
+    padding-block: 26px 24px;
+  }
+}

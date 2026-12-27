@@ -1,0 +1,63 @@
+/* The 19 sessions of a manual, one mark per call. */
+.line {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 22px;
+}
+
+.mark {
+  flex: 1 1 0;
+  min-width: 4px;
+  height: 14px;
+  background: #fff;
+  border: 1px solid #a9b7bd;
+}
+
+.tall {
+  height: 22px;
+}
+
+.completed {
+  background: var(--teal);
+  border-color: var(--teal);
+}
+
+.draft {
+  border-color: var(--amber-text);
+  background: linear-gradient(to top, var(--amber) 55%, #fff 55%);
+}
+
+.not_completed {
+  border-color: var(--ink);
+  background: linear-gradient(
+    to top right,
+    #fff 44%,
+    var(--ink) 44% 56%,
+    #fff 56%
+  );
+}
+
+.next {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  font-size: var(--small);
+  color: var(--muted);
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legend .mark {
+  flex: none;
+  width: 9px;
+}
